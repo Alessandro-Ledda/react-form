@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
 const titles = [
-  "Strategie Marketing Digitale",
-  "Guida SEO Essenziale",
-  "Crescita Startup Agile",
-  "Design UX Moderno",
-  "Analisi Dati Pratica"
+  { id: 1, title: "Strategie Marketing Digitale" },
+  { id: 2, title: "Guida SEO Essenziale" },
+  { id: 3, title: "Crescita Startup Agile" },
+  { id: 4, title: "Design UX Moderno" },
+  { id: 5, title: "Analisi Dati Pratica" },
 ];
 
 
@@ -13,11 +13,25 @@ const titles = [
 function App() {
 
   // creazione variabile di stato per gestire la lista
-  const [article, setArticle] = useState(titles)
+  const [articles, setArticles] = useState(titles);
 
   // creazione nuova variabile per gestire l'array clonato
   // non si puo aggire sugli elementi stessi, react non riconosce il cambaimento
-  const [newArticle, setNewArticle] = useState(0)
+  const [newArticle, setNewArticle] = useState('');
+
+  // funzione di gestione invio form
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // mi creo un nuovo array aggiornato con valori predeneti più nuovo da input
+    const updatedArticle = ([...articles, newArticle]);
+
+    // cambio il valore di var stato tasks con nuovo array appena creato
+    setArticles(updatedArticle)
+
+    // ripuliamo il value dell'input
+    setNewArticle('');
+  }
 
   return (
     <div className="container">
@@ -25,13 +39,20 @@ function App() {
         <div className="main-title">
           <h1> BLOG TITLE</h1>
         </div>
-        {titles}
-        <div className="form">
-          <input type="text" placeholder='Insert New Title' />
-        </div>
+
+        {articles.map((article) => <h2 key={article.id}>{article}</h2>)}
+
+
+        <form onSubmit={handleSubmit}>
+          {/* onchange renderizza ad ogni modifica */}
+          <input type="text" value={newArticle} onChange={(e) => setNewArticle(e.target.value)}
+            placeholder='Insert New Title' />
+          <input type="submit" value="insert new article"
+          />
+        </form>
 
       </div>
-    </div>
+    </div >
   )
 }
 
