@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const titles = [
   { id: 1, title: "Strategie Marketing Digitale" },
@@ -16,8 +16,14 @@ function App() {
   const [articles, setArticles] = useState(titles);
 
   // creazione nuova variabile per gestire l'array clonato
-  // non si puo aggire sugli elementi stessi, react non riconosce il cambaimento
+  // non si puo aggire sugli elementi stessi, react non riconosce il cambaimento(push)
   const [newArticle, setNewArticle] = useState('');
+
+  // creazione nuova var di stato per controllo array filtarto
+  const [filteredArticles, setFilteredArticles] = useState(articles);
+
+  // creazione nuova variabile di stato per controllo su bar search
+  const [search, setSearch] = useState('');
 
   // funzione di gestione invio form
   const handleSubmit = (e) => {
@@ -25,7 +31,7 @@ function App() {
 
     // mi creo un nuovo array aggiornato con valori predeneti più nuovo da input
     const updatedArticle = ([...articles, {
-      // creazione oggetto 
+      // oggetto con id preso in esame 
       id: Date.now(),
       title: newArticle
     }]);
@@ -45,6 +51,17 @@ function App() {
     setArticles(updatedArticles);
   }
 
+  useEffect(() => {
+    // creazione nuovo array filtrato in base al search utente
+    const newFilteredarticles = articles.filter((article) => {
+      return article.title.toLowerCase().includes(search.toLowerCase())
+    })
+
+    // passare il nuovo array appena creato al set corrispettivo per l'updata
+    setFilteredArticles(newFilteredarticles);
+
+  }, [search, articles])
+
   return (
     <div className="container">
       <div className='content-container'>
@@ -52,7 +69,13 @@ function App() {
           <h1> BLOG TITLE</h1>
         </div>
         <div>
-          {articles.map((article) => (
+          <input type="text"
+            className='form-control'
+            placeholder='cerca i tuoi articoli'
+            value={search}
+            onChange={e => { setSearch(e.target.value) }}
+          />
+          {filteredArticles.map((article) => (
             <div key={article.id}>
               <h2>{article.title}</h2>
               <button onClick={() => removeArticle(article.id)}>
