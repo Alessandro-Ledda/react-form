@@ -4,3 +4,35 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+.container {
+  background-color: bisque;
+  height: 100%;
+}
+
+.content-container {
+  width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  background-color: aliceblue;
+}
+
+.main-title {
+  color: cadetblue;
+  padding-top: 30px;
+  margin-bottom: 30px;
+}
+
+.form-control,
+.input-one-control,
+.input-two-control {
+  padding: 10px 50px 10px 7px;
+  margin-bottom: 30px;
+}
+
+.item {
+  border: 1px solid black;
+  margin: 30px 50px;
+}
+
+button {}

@@ -6,6 +6,7 @@ const titles = [
   { id: 3, title: "Crescita Startup Agile" },
   { id: 4, title: "Design UX Moderno" },
   { id: 5, title: "Analisi Dati Pratica" },
+  { id: 6, title: "Sviluppo Piattaforme IA" },
 ];
 
 
@@ -75,14 +76,19 @@ function App() {
             value={search}
             onChange={e => { setSearch(e.target.value) }}
           />
-          {filteredArticles.map((article) => (
-            <div key={article.id}>
-              <h2>{article.title}</h2>
-              <button onClick={() => removeArticle(article.id)}>
-                Elimina
-              </button>
-            </div>
-          ))}
+          <div className='wrap-item'>
+            {filteredArticles.map((article) => (
+              <div
+                className='item'
+                key={article.id}>
+                <h2>{article.title}</h2>
+                <button onClick={() => removeArticle(article.id)}>
+                  Elimina
+                </button>
+              </div>
+            ))}
+          </div>
+
         </div>
 
 
@@ -91,10 +97,12 @@ function App() {
         <form onSubmit={handleSubmit}>
           {/* onchange renderizza ad ogni modifica */}
           <input type="text"
+            className='input-one-control'
             value={newArticle}
             onChange={(e) => setNewArticle(e.target.value)}
             placeholder='Insert New Title' />
           <input type="submit" value="insert new article"
+            className='input-two-control'
           />
         </form>
 
