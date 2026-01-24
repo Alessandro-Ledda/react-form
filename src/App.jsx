@@ -24,7 +24,11 @@ function App() {
     e.preventDefault();
 
     // mi creo un nuovo array aggiornato con valori predeneti più nuovo da input
-    const updatedArticle = ([...articles, newArticle]);
+    const updatedArticle = ([...articles, {
+      // creazione oggetto 
+      id: Date.now(),
+      title: newArticle
+    }]);
 
     // cambio il valore di var stato tasks con nuovo array appena creato
     setArticles(updatedArticle)
@@ -33,19 +37,39 @@ function App() {
     setNewArticle('');
   }
 
+  // funzione per gestire l'eliminazione di un article
+  const removeArticle = (id) => {
+    const updatedArticles = articles.filter((article) => {
+      return article.id !== id
+    });
+    setArticles(updatedArticles);
+  }
+
   return (
     <div className="container">
       <div className='content-container'>
         <div className="main-title">
           <h1> BLOG TITLE</h1>
         </div>
+        <div>
+          {articles.map((article) => (
+            <div key={article.id}>
+              <h2>{article.title}</h2>
+              <button onClick={() => removeArticle(article.id)}>
+                Elimina
+              </button>
+            </div>
+          ))}
+        </div>
 
-        {articles.map((article) => <h2 key={article.id}>{article}</h2>)}
 
 
+        {/* form per aggiungere nuovo task a lista precedente */}
         <form onSubmit={handleSubmit}>
           {/* onchange renderizza ad ogni modifica */}
-          <input type="text" value={newArticle} onChange={(e) => setNewArticle(e.target.value)}
+          <input type="text"
+            value={newArticle}
+            onChange={(e) => setNewArticle(e.target.value)}
             placeholder='Insert New Title' />
           <input type="submit" value="insert new article"
           />
